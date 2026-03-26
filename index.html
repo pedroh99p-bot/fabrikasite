@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FÁBRIKA | O Toque Premium para sua Festa</title>
+    
+    <!-- Google Fonts: Montserrat (Headings) e Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#050505',
+                            dark: '#111111',
+                            gray: '#1F2937',
+                            yellow: '#FACC15',
+                            pink: '#EC4899',
+                            blue: '#3B82F6',
+                            green: '#10B981',
+                            purple: '#8B5CF6',
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-brand': 'linear-gradient(to right, #FACC15, #EC4899, #3B82F6, #10B981, #8B5CF6)',
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS para Animações e Efeitos Específicos -->
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Background Logo Watermark */
+        .bg-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            max-width: 1200px;
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: -1;
+            filter: grayscale(100%);
+        }
+
+        /* Ambient Glows */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Textures */
+        .texture-dots {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        .texture-grid {
+            background-size: 60px 60px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        /* Preloader Styles */
+        #preloader {
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+
+        /* CTA Shine Effect */
+        .cta-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-20deg);
+            animation: shine 3.5s infinite ease-in-out;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* Parallax Hero */
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(5,5,5,0.6), rgba(5,5,5,1)), url('https://images.unsplash.com/photo-1580983538166-3d6044abecfb?q=80&w=2000&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+        }
+
+        /* Marquee / Infinite Slider */
+        .marquee-container {
+            display: flex;
+            width: 200%;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-container:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Infinite Testimonials Slider */
+        .marquee-testimonials-container {
+            display: flex;
+            width: max-content;
+            animation: marqueeTestimonials 40s linear infinite;
+        }
+        .marquee-testimonials-container:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeTestimonials {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Text Roller Animation */
+        .marquee-text-container {
+            display: flex;
+            width: 200%;
+            animation: marqueeText 20s linear infinite;
+        }
+        .marquee-text-container.reverse {
+            animation-direction: reverse;
+        }
+        @keyframes marqueeText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ScrollReveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Accordion specific smooth transition */
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 300px; 
+            opacity: 1;
+        }
+
+        /* Gradient Text Animation */
+        .animate-gradient-text {
+            background-size: 200% auto;
+            animation: textGradient 3s linear infinite;
+        }
+        @keyframes textGradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Section Divider Line */
+        .divider-line {
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+        }
+
+        /* Flip Cards CSS */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Hide scrollbar completely but allow scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-brand-yellow selection:text-black overflow-x-hidden relative" id="body">
+
+    <!-- Fundo de Rolagem (Marca d'água da Logo) -->
+    <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774545614/Untitled_design_70_k121yf.png" alt="Watermark" class="bg-watermark">
+
+    <!-- Top Roller Autoridade (Absolute: some ao rolar) -->
+    <div id="top-roller" class="absolute top-0 left-0 w-full bg-brand-yellow text-black font-bold text-xs py-1.5 z-[50] overflow-hidden">
+        <div class="marquee-text-container">
+            <div class="flex items-center justify-around min-w-full gap-3 md:gap-4 px-2 md:px-4 uppercase tracking-widest whitespace-nowrap">
+                <span>🥳 O Toque Premium para sua Festa</span><span>•</span>
+                <span>Qualidade Direto da Fábrica</span><span>•</span>
+                <span>Entregas Expressas no RJ</span><span>•</span>
+                <span>Estampas que Não Descascam</span><span>•</span>
+            </div>
+            <div class="flex items-center justify-around min-w-full gap-3 md:gap-4 px-2 md:px-4 uppercase tracking-widest whitespace-nowrap">
+                <span>🥳 O Toque Premium para sua Festa</span><span>•</span>
+                <span>Qualidade Direto da Fábrica</span><span>•</span>
+                <span>Entregas Expressas no RJ</span><span>•</span>
+                <span>Estampas que Não Descascam</span><span>•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar Fixa Dinâmica -->
+    <nav id="navbar" class="fixed top-8 left-0 w-full z-[60] bg-transparent border-b border-transparent transition-all duration-300">
+        <div class="container mx-auto px-4 h-16 md:h-20 flex items-center justify-between relative">
+            
+            <!-- Menu Hambúrguer (Mobile/Tablet) e Espaçamento (Desktop) -->
+            <div class="w-1/3 md:w-56 flex items-center">
+                <button id="menu-btn" class="text-2xl text-white hover:text-brand-yellow transition-colors relative z-[70] focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Logo Centralizada -->
+            <a href="#" class="absolute left-1/2 -translate-x-1/2 h-10 md:h-14 flex items-center justify-center transition-transform hover:scale-105 z-[60]">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774545614/Untitled_design_70_k121yf.png" alt="Fábrika Logo" class="h-full w-auto object-contain drop-shadow-[0_0_20px_rgba(250,204,21,0.4)]">
+            </a>
+            
+            <!-- CTA Direita -->
+            <div class="w-1/3 md:w-56 flex justify-end">
+                <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine hidden md:inline-flex items-center justify-center px-6 py-2.5 text-xs font-black uppercase tracking-wider text-black bg-brand-yellow rounded-full hover:scale-105 transition-transform shadow-[0_0_15px_rgba(250,204,21,0.4)]">
+                    ORÇAR AGORA
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Lateral Mobile (Offcanvas) -->
+    <div id="mobile-menu" class="fixed inset-0 z-[65] bg-brand-black/95 backdrop-blur-xl transform -translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center">
+        <button id="close-menu-btn" class="absolute top-8 right-8 text-3xl text-gray-400 hover:text-brand-pink transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <ul class="flex flex-col gap-8 text-center text-xl md:text-2xl font-black uppercase tracking-widest text-white">
+            <li><a href="#hero" class="mobile-link hover:text-brand-yellow transition-colors">Início</a></li>
+            <li><a href="#solucoes" class="mobile-link hover:text-brand-pink transition-colors">Por que a Fábrika?</a></li>
+            <li><a href="#vitrine" class="mobile-link hover:text-brand-blue transition-colors">Catálogo de Copos</a></li>
+            <li><a href="#testemunhos" class="mobile-link hover:text-brand-yellow transition-colors">Avaliações</a></li>
+            <li><a href="#faq" class="mobile-link hover:text-brand-green transition-colors">Dúvidas Frequentes</a></li>
+        </ul>
+        <div class="mt-12 flex gap-6">
+            <a href="https://www.instagram.com/fabrika.personalizados/" target="_blank" class="text-3xl text-gray-400 hover:text-brand-pink transition-colors"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/5521980473111" target="_blank" class="text-3xl text-gray-400 hover:text-brand-green transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </div>
+
+    <!-- Section 0: Preloader -->
+    <section id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-brand-black">
+        <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774545614/Untitled_design_70_k121yf.png" alt="Fábrika Logo" class="w-48 md:w-64 mb-8 animate-[pulse_2s_ease-in-out_infinite] drop-shadow-[0_0_20px_rgba(250,204,21,0.3)]">
+        <div class="flex flex-col items-center w-56 md:w-64">
+            <p class="text-xs md:text-sm text-gray-400 mb-2 font-mono uppercase tracking-widest">Preparando sua festa...</p>
+            <div class="w-full h-1 bg-gray-800 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-brand-yellow w-0 transition-all duration-75 ease-linear"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Hero (Foco no Consumidor Final) -->
+    <section id="hero" class="relative min-h-[100svh] flex items-center justify-center pt-24 pb-12 md:pb-16 hero-bg texture-dots">
+        <div class="glow-orb w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-brand-pink/20 top-0 left-[-50px] md:left-[-100px]"></div>
+        <div class="glow-orb w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-brand-blue/20 bottom-0 right-[-50px] md:right-[-100px]"></div>
+
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/50 to-brand-black/70 z-0"></div>
+        
+        <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-30 mix-blend-screen overflow-hidden">
+            <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774544782/Untitled_design_69_jhgpcd.png" alt="Hero Background Detail" class="w-full max-w-3xl md:max-w-4xl object-cover animate-[pulse_5s_ease-in-out_infinite]">
+        </div>
+
+        <div class="relative z-10 container mx-auto px-4 flex flex-col items-center text-center mt-12 md:mt-0">
+            <div class="reveal w-full max-w-4xl mx-auto flex flex-col items-center">
+                
+                <p class="text-brand-yellow font-bold tracking-widest uppercase text-[10px] md:text-xs mb-6 inline-flex items-center gap-2 bg-black/40 px-4 md:px-5 py-2 rounded-full border border-white/10 backdrop-blur-sm shadow-xl">
+                    <span class="w-2 h-2 rounded-full bg-brand-pink animate-pulse"></span>
+                    O Padrão Ouro em Personalização
+                </p>
+
+                <h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight uppercase tracking-tighter shadow-black drop-shadow-2xl">
+                    O TOQUE <span class="text-transparent bg-clip-text bg-gradient-brand animate-gradient-text">PREMIUM</span> QUE A SUA FESTA MERECE.
+                </h1>
+
+                <p class="text-base md:text-xl text-gray-300 max-w-2xl mx-auto mb-8 md:mb-10 leading-relaxed font-light px-2">
+                    Surpreenda seus convidados com copos impecáveis comprados <strong class="text-white">direto da fábrica.</strong> Cores vivas, acabamento de luxo e uma estampa absoluta que não descasca na mão durante o seu evento.
+                </p>
+                
+                <div class="flex flex-col items-center justify-center gap-4 mt-2 w-full px-4 md:px-0">
+                    <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine w-full md:w-auto group relative inline-flex items-center justify-center px-8 md:px-12 py-4 md:py-5 font-black uppercase tracking-widest text-brand-black bg-brand-yellow rounded-full transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(250,204,21,0.8)] focus:outline-none">
+                        <span class="relative flex items-center gap-3 text-sm md:text-base">
+                            <i class="fa-brands fa-whatsapp text-xl md:text-2xl"></i>
+                            ORÇAR PARA MINHA FESTA
+                        </span>
+                    </a>
+                    <p class="text-[10px] md:text-xs text-gray-400 flex items-center gap-2 font-medium tracking-wide uppercase mt-2">
+                        <i class="fa-solid fa-gift text-brand-pink"></i>
+                        Peça hoje e garanta a entrega
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center opacity-40 animate-bounce cursor-pointer">
+            <i class="fa-solid fa-angles-down text-xl text-brand-yellow"></i>
+        </div>
+    </section>
+
+    <!-- Section 2: Roller Autoridade -->
+    <section id="autoridade" class="py-8 md:py-10 bg-brand-dark/90 backdrop-blur-md border-y border-white/5 overflow-hidden relative">
+        <div class="container mx-auto px-4 mb-6 md:mb-8 reveal">
+            <h2 class="text-center text-[10px] md:text-xs text-gray-400 font-bold tracking-widest uppercase flex items-center justify-center gap-2 md:gap-4">
+                <span class="h-px w-6 md:w-12 bg-gray-700"></span>
+                A mesma fábrica dos grandes eventos, agora na sua festa
+                <span class="h-px w-6 md:w-12 bg-gray-700"></span>
+            </h2>
+        </div>
+        
+        <div class="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-brand-dark to-transparent z-10"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-brand-dark to-transparent z-10"></div>
+
+        <div class="marquee-container gap-12 md:gap-16 items-center px-4 md:px-8">
+            <div class="flex items-center justify-around min-w-full gap-12 md:gap-24">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774546480/1_xh5tsw.png" alt="Unidos do Viradouro" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774546480/2_gwjtul.png" alt="Rio Beach Club" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774547827/Untitled_design_72_g201mx.png" alt="RioBen" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774546480/5_pzynjt.png" alt="Cantinho Garden" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774546480/4_jf83dn.png" alt="América FC" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+            </div>
+            <div class="flex items-center justify-around min-w-full gap-12 md:gap-24">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774546480/1_xh5tsw.png" alt="Unidos do Viradouro" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774546480/2_gwjtul.png" alt="Rio Beach Club" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774547827/Untitled_design_72_g201mx.png" alt="RioBen" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774546480/5_pzynjt.png" alt="Cantinho Garden" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774546480/4_jf83dn.png" alt="América FC" class="h-12 md:h-20 w-auto object-contain opacity-50 hover:opacity-100 transition-opacity duration-300 filter grayscale hover:grayscale-0">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Dores e Soluções (Flip Cards) -->
+    <section id="solucoes" class="py-20 md:py-24 bg-brand-black relative texture-dots">
+        <div class="glow-orb w-[300px] md:w-[400px] h-[300px] md:h-[400px] bg-brand-purple/20 top-[10%] left-[20%]"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            
+            <div class="text-center mb-12 md:mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-black mb-4 uppercase">
+                    SUA FESTA SEM <span class="text-brand-pink">DOR DE CABEÇA</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-base md:text-lg px-2">Toque nos cards para ver como evitamos os piores pesadelos na organização do seu evento.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto reveal">
+                
+                <!-- Flip Card 1 -->
+                <div class="flip-card cursor-pointer h-[340px] md:h-96 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner rounded-3xl shadow-2xl">
+                        <!-- Frente (Dor) -->
+                        <div class="flip-card-front bg-gray-900 border border-gray-800 rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center">
+                            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center text-2xl md:text-3xl mb-4 md:mb-6">
+                                <i class="fa-solid fa-droplet-slash"></i>
+                            </div>
+                            <h3 class="font-heading text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Estampa<br>Descascando</h3>
+                            <p class="text-gray-400 text-sm md:text-base">O barato sai caro. Imagina a lembrança da sua festa descascando na mão do convidado no meio do evento.</p>
+                            <span class="mt-6 md:mt-8 text-[10px] md:text-xs font-bold uppercase text-brand-pink tracking-widest animate-pulse"><i class="fa-solid fa-hand-pointer mr-2"></i> Toque para virar</span>
+                        </div>
+                        <!-- Verso (Solução) -->
+                        <div class="flip-card-back bg-gradient-to-b from-brand-dark to-brand-black border border-brand-pink rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center">
+                            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-brand-pink/20 text-brand-pink flex items-center justify-center text-2xl md:text-3xl mb-3 md:mb-4">
+                                <i class="fa-solid fa-check-double"></i>
+                            </div>
+                            <h3 class="font-heading text-lg md:text-xl font-black mb-2 md:mb-3 uppercase text-brand-pink">Lembrança Eterna</h3>
+                            <p class="text-gray-300 text-xs md:text-sm mb-5 md:mb-6">Nossa estampa funde com o copo. Pode lavar e usar em casa depois, a lembrança vai durar para sempre.</p>
+                            <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine w-full py-3 bg-brand-pink text-white font-black uppercase text-xs md:text-sm rounded-xl hover:scale-105 transition-transform" onclick="event.stopPropagation()">
+                                QUERO QUALIDADE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 2 -->
+                <div class="flip-card cursor-pointer h-[340px] md:h-96 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner rounded-3xl shadow-2xl">
+                        <!-- Frente (Dor) -->
+                        <div class="flip-card-front bg-gray-900 border border-gray-800 rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center">
+                            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-orange-500/10 text-orange-500 flex items-center justify-center text-2xl md:text-3xl mb-4 md:mb-6">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <h3 class="font-heading text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Atraso na<br>Entrega</h3>
+                            <p class="text-gray-400 text-sm md:text-base">O pesadelo de qualquer anfitrião: a festa está pronta para começar e a encomenda dos copos não chegou.</p>
+                            <span class="mt-6 md:mt-8 text-[10px] md:text-xs font-bold uppercase text-brand-yellow tracking-widest animate-pulse"><i class="fa-solid fa-hand-pointer mr-2"></i> Toque para virar</span>
+                        </div>
+                        <!-- Verso (Solução) -->
+                        <div class="flip-card-back bg-gradient-to-b from-brand-dark to-brand-black border border-brand-yellow rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center">
+                            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-brand-yellow/20 text-brand-yellow flex items-center justify-center text-2xl md:text-3xl mb-3 md:mb-4">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <h3 class="font-heading text-lg md:text-xl font-black mb-2 md:mb-3 uppercase text-brand-yellow">Entrega Garantida</h3>
+                            <p class="text-gray-300 text-xs md:text-sm mb-5 md:mb-6">Comprando direto da fábrica, controlamos tudo. Seu pedido chega com antecedência garantida.</p>
+                            <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine w-full py-3 bg-brand-yellow text-black font-black uppercase text-xs md:text-sm rounded-xl hover:scale-105 transition-transform" onclick="event.stopPropagation()">
+                                GARANTIR MEU PRAZO
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 3 -->
+                <div class="flip-card cursor-pointer h-[340px] md:h-96 perspective-1000" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner rounded-3xl shadow-2xl">
+                        <!-- Frente (Dor) -->
+                        <div class="flip-card-front bg-gray-900 border border-gray-800 rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center">
+                            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center text-2xl md:text-3xl mb-4 md:mb-6">
+                                <i class="fa-solid fa-bezier-curve"></i>
+                            </div>
+                            <h3 class="font-heading text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Arte Feia e<br>Distorcida</h3>
+                            <p class="text-gray-400 text-sm md:text-base">Um monograma de casamento ou o tema do aniversário torto e achatado no copo, estragando as fotos.</p>
+                            <span class="mt-6 md:mt-8 text-[10px] md:text-xs font-bold uppercase text-brand-blue tracking-widest animate-pulse"><i class="fa-solid fa-hand-pointer mr-2"></i> Toque para virar</span>
+                        </div>
+                        <!-- Verso (Solução) -->
+                        <div class="flip-card-back bg-gradient-to-b from-brand-dark to-brand-black border border-brand-blue rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center">
+                            <div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-brand-blue/20 text-brand-blue flex items-center justify-center text-2xl md:text-3xl mb-3 md:mb-4">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <h3 class="font-heading text-lg md:text-xl font-black mb-2 md:mb-3 uppercase text-brand-blue">Design Profissional</h3>
+                            <p class="text-gray-300 text-xs md:text-sm mb-5 md:mb-6">Ajustamos sua ideia ou arte para o formato perfeito do copo. Lembranças lindas para as fotos.</p>
+                            <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine w-full py-3 bg-brand-blue text-white font-black uppercase text-xs md:text-sm rounded-xl hover:scale-105 transition-transform" onclick="event.stopPropagation()">
+                                FAZER ARTE LINDA
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Roller Intermediário 2 (Mais Fino) -->
+    <div class="w-full bg-brand-yellow text-black font-black text-[10px] md:text-xs py-1.5 md:py-2 overflow-hidden border-y border-brand-yellow shadow-[0_0_20px_rgba(250,204,21,0.2)]">
+        <div class="marquee-text-container reverse">
+            <div class="flex items-center justify-around min-w-full gap-3 md:gap-4 px-2 md:px-4 uppercase tracking-[0.2em] whitespace-nowrap">
+                <span>⚠ DIRETO DA FÁBRICA PARA VOCÊ</span><span>///</span>
+                <span>O MELHOR CUSTO-BENEFÍCIO DO RJ</span><span>///</span>
+                <span>CORES INCRÍVEIS</span><span>///</span>
+            </div>
+            <div class="flex items-center justify-around min-w-full gap-3 md:gap-4 px-2 md:px-4 uppercase tracking-[0.2em] whitespace-nowrap">
+                <span>⚠ DIRETO DA FÁBRICA PARA VOCÊ</span><span>///</span>
+                <span>O MELHOR CUSTO-BENEFÍCIO DO RJ</span><span>///</span>
+                <span>CORES INCRÍVEIS</span><span>///</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Quem Somos com Contadores Automáticos -->
+    <section id="sobre" class="py-20 md:py-24 bg-brand-dark relative texture-grid overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-black/90 to-brand-dark pointer-events-none"></div>
+        <div class="glow-orb w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-brand-yellow/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-10 md:gap-16 max-w-7xl mx-auto reveal">
+                
+                <div class="w-full lg:w-5/12 flex justify-center lg:justify-end perspective-1000 relative">
+                    <div class="absolute inset-0 bg-brand-yellow/5 blur-[80px] rounded-full z-0"></div>
+                    <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774545614/Untitled_design_70_k121yf.png" alt="Fábrika Logo" class="w-48 md:w-64 lg:w-80 drop-shadow-[0_0_40px_rgba(250,204,21,0.3)] z-10 transform hover:scale-105 transition-transform duration-700">
+                </div>
+                
+                <div class="w-full lg:w-7/12 text-center lg:text-left">
+                    <h2 class="text-brand-pink font-bold tracking-widest uppercase mb-3 md:mb-4 text-xs md:text-sm">Por que escolher a Fábrika?</h2>
+                    
+                    <h3 class="font-heading text-3xl md:text-5xl font-black uppercase mb-6 md:mb-8 leading-tight">
+                        COMPRE DIRETO DE <br> <span class="text-transparent bg-clip-text bg-gradient-brand animate-gradient-text">QUEM PRODUZ.</span>
+                    </h3>
+                    
+                    <p class="text-gray-300 text-sm md:text-lg leading-relaxed mb-6 md:mb-8 font-light px-2 lg:px-0">
+                        Toda celebração merece uma lembrança à altura. Nascemos para que **você** tenha acesso à mesma qualidade robusta dos grandes festivais. Esqueça revendedores e intermediários: comprando direto da FÁBRIKA, você garante o melhor preço, a maior agilidade e uma qualidade impecável.
+                    </p>
+
+                    <!-- Contadores Dinâmicos -->
+                    <div class="grid grid-cols-3 gap-2 md:gap-4 mb-8 md:mb-10 w-full max-w-lg mx-auto lg:mx-0 bg-brand-black/50 p-4 rounded-2xl border border-gray-800 backdrop-blur">
+                        <div class="text-center border-r border-gray-800">
+                            <h4 class="text-2xl md:text-4xl font-black text-brand-yellow mb-1"><span class="counter" data-target="5">0</span>+</h4>
+                            <p class="text-[9px] md:text-xs text-gray-400 uppercase tracking-widest">Anos de Foco</p>
+                        </div>
+                        <div class="text-center border-r border-gray-800">
+                            <h4 class="text-2xl md:text-4xl font-black text-brand-pink mb-1"><span class="counter" data-target="15000">0</span>+</h4>
+                            <p class="text-[9px] md:text-xs text-gray-400 uppercase tracking-widest">Entregas</p>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-2xl md:text-4xl font-black text-brand-blue mb-1"><span class="counter" data-target="100">0</span>%</h4>
+                            <p class="text-[9px] md:text-xs text-gray-400 uppercase tracking-widest">Satisfação</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine inline-flex items-center justify-center px-8 md:px-10 py-4 font-black text-brand-black uppercase tracking-widest bg-brand-yellow rounded-full transition-all duration-300 shadow-[0_0_30px_rgba(250,204,21,0.4)] hover:scale-105 w-full md:w-auto text-sm md:text-base">
+                        VER CATÁLOGO COMPLETO
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-line"></div>
+
+    <!-- Section 3: VitrineProdutos -->
+    <section id="vitrine" class="py-20 md:py-24 bg-brand-black relative">
+        <div class="glow-orb w-[400px] md:w-[700px] h-[400px] md:h-[700px] bg-brand-green/10 top-[-20%] right-[-10%]"></div>
+        <div class="container mx-auto px-4 mt-8 md:mt-0 relative z-10">
+            <div class="text-center mb-12 md:mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-black mb-3 md:mb-4 uppercase">
+                    Catálogo <span class="text-transparent bg-clip-text bg-gradient-brand animate-gradient-text">Premium</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-lg px-2">Modelos incríveis para casamentos, formaturas, aniversários e resenhas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
+                
+                <!-- Produto 1 -->
+                <div class="group bg-brand-dark rounded-3xl overflow-hidden border border-gray-800 hover:border-brand-pink transition-colors duration-300 reveal flex flex-col h-full shadow-2xl relative">
+                    <div class="relative h-64 md:h-80 overflow-hidden">
+                        <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774545841/schweppesbr_..._personalizados_personalizacao_copospersolalizados_tacaspersonalizadas_fes_adk4fc.jpg" alt="Taça de Gin Premium" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark to-transparent opacity-90"></div>
+                        <div class="absolute top-4 right-4 bg-brand-pink text-white text-[10px] md:text-xs font-black px-3 md:px-4 py-1.5 rounded-full uppercase tracking-wider shadow-[0_0_15px_rgba(236,72,153,0.5)] backdrop-blur-md">CHIQUE</div>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow -mt-12 md:-mt-16 relative z-10">
+                        <h3 class="font-heading text-2xl md:text-3xl font-black mb-2 md:mb-3 text-white">TAÇA GIN PREMIUM</h3>
+                        <p class="text-gray-400 text-sm md:text-base mb-6 md:mb-8 flex-grow">O luxo que sua comemoração merece. Perfeita para casamentos, noivados, formaturas e para deixar seus convidados se sentindo VIPs.</p>
+                        <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine block w-full text-center py-3 md:py-4 px-4 bg-gray-900 border border-brand-pink text-brand-pink hover:bg-brand-pink hover:text-white rounded-xl font-black uppercase tracking-wide transition-all duration-300 text-xs md:text-sm">
+                            ORÇAR TAÇAS PARA FESTA
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="group bg-brand-dark rounded-3xl overflow-hidden border border-gray-800 hover:border-brand-yellow transition-colors duration-300 reveal flex flex-col h-full shadow-2xl relative">
+                    <div class="relative h-64 md:h-80 overflow-hidden">
+                        <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774546534/mainstreetfestival_uzcrn5.jpg" alt="Copão Fosco" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark to-transparent opacity-90"></div>
+                        <div class="absolute top-4 right-4 bg-brand-yellow text-brand-black text-[10px] md:text-xs font-black px-3 md:px-4 py-1.5 rounded-full uppercase tracking-wider shadow-[0_0_15px_rgba(250,204,21,0.5)] backdrop-blur-md">MAIS PEDIDO</div>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow -mt-12 md:-mt-16 relative z-10">
+                        <h3 class="font-heading text-2xl md:text-3xl font-black mb-2 md:mb-3 text-white">COPÃO FOSCO</h3>
+                        <p class="text-gray-400 text-sm md:text-base mb-6 md:mb-8 flex-grow">O rei das resenhas e aniversários. Uma pegada moderna e aveludada que faz a estampa do seu tema pular aos olhos.</p>
+                        <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine block w-full text-center py-3 md:py-4 px-4 bg-brand-yellow text-brand-black hover:bg-white rounded-xl font-black uppercase tracking-wide transition-all duration-300 text-xs md:text-sm">
+                            QUERO COPÕES NO EVENTO
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="group bg-brand-dark rounded-3xl overflow-hidden border border-gray-800 hover:border-brand-purple transition-colors duration-300 reveal flex flex-col h-full shadow-2xl relative">
+                    <div class="relative h-64 md:h-80 overflow-hidden">
+                        <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774545845/Torne_essa_lembran%C3%A7a_%C3%BAnica_e_marcante_para_a_sua_festa_Long_drinkSolicite_o_seu_or%C3%A7ament_ft35vf.jpg" alt="Linha Party Long Drink" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out bg-black">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark to-transparent opacity-90"></div>
+                        <div class="absolute top-4 right-4 bg-brand-purple text-white text-[10px] md:text-xs font-black px-3 md:px-4 py-1.5 rounded-full uppercase tracking-wider shadow-[0_0_15px_rgba(139,92,246,0.5)] backdrop-blur-md">O CLÁSSICO</div>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow -mt-12 md:-mt-16 relative z-10">
+                        <h3 class="font-heading text-2xl md:text-3xl font-black mb-2 md:mb-3 text-white">LONG DRINK</h3>
+                        <p class="text-gray-400 text-sm md:text-base mb-6 md:mb-8 flex-grow">A escolha certeira e econômica para aniversários infantis ou adultos, 15 anos e baladas. Muitas opções de cores vibrantes.</p>
+                        <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine block w-full text-center py-3 md:py-4 px-4 bg-gray-900 border border-brand-purple text-brand-purple hover:bg-brand-purple hover:text-white rounded-xl font-black uppercase tracking-wide transition-all duration-300 text-xs md:text-sm">
+                            ORÇAR LONG DRINKS
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="group bg-brand-dark rounded-3xl overflow-hidden border border-gray-800 hover:border-brand-green transition-colors duration-300 reveal flex flex-col h-full shadow-2xl relative">
+                    <div class="relative h-64 md:h-80 overflow-hidden">
+                        <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774545910/Fa%C3%A7a_seu_or%C3%A7amento_conosco-_fabrika.personalizados_..._personalizados_personalizacao_coposper_vlvc2u.jpg" alt="Copo Eco Sustentável" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark to-transparent opacity-90"></div>
+                        <div class="absolute top-4 right-4 bg-brand-green text-white text-[10px] md:text-xs font-black px-3 md:px-4 py-1.5 rounded-full uppercase tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.5)] backdrop-blur-md">SUSTENTÁVEL</div>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow -mt-12 md:-mt-16 relative z-10">
+                        <h3 class="font-heading text-2xl md:text-3xl font-black mb-2 md:mb-3 text-white">COPO ECO</h3>
+                        <p class="text-gray-400 text-sm md:text-base mb-6 md:mb-8 flex-grow">A opção charmosa e consciente. Excelente para festas infantis, piqueniques, encontros ao ar livre e confraternizações.</p>
+                        <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine block w-full text-center py-3 md:py-4 px-4 bg-gray-900 border border-brand-green text-brand-green hover:bg-brand-green hover:text-white rounded-xl font-black uppercase tracking-wide transition-all duration-300 text-xs md:text-sm">
+                            VER CORES DO ECO
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-line"></div>
+
+    <!-- Section 4: Prova Social (Quadradinhos com Scroll Infinito Autônomo) -->
+    <section id="testemunhos" class="py-20 md:py-24 bg-brand-black relative texture-dots overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-black via-transparent to-brand-dark pointer-events-none z-0"></div>
+        <div class="glow-orb w-[800px] h-[400px] bg-brand-yellow/10 bottom-0 left-1/2 -translate-x-1/2"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-12 md:mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-black mb-3 md:mb-4 uppercase">
+                    QUEM COMPROU, <span class="text-brand-yellow">AMOU</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-lg px-2">Mensagens reais de pessoas que fizeram das suas festas um sucesso com a gente.</p>
+            </div>
+        </div>
+
+        <!-- Carrossel Marquee Infinito -->
+        <div class="relative w-full z-10 overflow-hidden reveal">
+            <!-- Fade Effects nas bordas -->
+            <div class="absolute left-0 top-0 bottom-0 w-12 md:w-32 bg-gradient-to-r from-brand-black to-transparent z-20 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-12 md:w-32 bg-gradient-to-l from-brand-black to-transparent z-20 pointer-events-none"></div>
+
+            <div class="marquee-testimonials-container gap-4 md:gap-6 px-4 md:px-0">
+                <!-- Set 1 -->
+                <div class="flex gap-4 md:gap-6 pr-4 md:pr-6">
+                    <!-- Card Quadradinho 1 -->
+                    <div class="w-[280px] md:w-[320px] aspect-square flex-shrink-0 flex flex-col justify-between bg-brand-dark/90 backdrop-blur-xl border border-gray-800 rounded-3xl p-6 md:p-8 hover:border-brand-yellow transition-all duration-300 shadow-2xl relative group">
+                        <i class="fa-solid fa-quote-left absolute top-6 left-6 text-4xl text-brand-yellow/10 group-hover:text-brand-yellow/20 transition-colors"></i>
+                        <div>
+                            <div class="flex gap-1 text-brand-yellow mb-4 mt-2 relative z-10 text-xs md:text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="italic text-gray-300 text-sm md:text-base leading-relaxed relative z-10">"Meu aniversário de 30 anos foi inesquecível! Os copões foscos foram o maior sucesso, todo mundo queria levar pra casa. A estampa ficou perfeita!"</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-4 relative z-10">
+                            <h4 class="font-black uppercase text-white tracking-wide text-base md:text-lg">Juliana F.</h4>
+                            <p class="text-[10px] md:text-xs text-brand-yellow font-bold uppercase mt-1">Festa de 30 Anos</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Quadradinho 2 -->
+                    <div class="w-[280px] md:w-[320px] aspect-square flex-shrink-0 flex flex-col justify-between bg-brand-dark/90 backdrop-blur-xl border border-gray-800 rounded-3xl p-6 md:p-8 hover:border-brand-pink transition-all duration-300 shadow-2xl relative group">
+                        <i class="fa-solid fa-quote-left absolute top-6 left-6 text-4xl text-brand-pink/10 group-hover:text-brand-pink/20 transition-colors"></i>
+                        <div>
+                            <div class="flex gap-1 text-brand-yellow mb-4 mt-2 relative z-10 text-xs md:text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="italic text-gray-300 text-sm md:text-base leading-relaxed relative z-10">"Estava com muito medo da encomenda não chegar pro meu casamento. A equipe foi maravilhosa, entregaram as taças lindíssimas e antes do prazo."</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-4 relative z-10">
+                            <h4 class="font-black uppercase text-white tracking-wide text-base md:text-lg">Marcos & Carol</h4>
+                            <p class="text-[10px] md:text-xs text-brand-pink font-bold uppercase mt-1">Casamento</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Quadradinho 3 -->
+                    <div class="w-[280px] md:w-[320px] aspect-square flex-shrink-0 flex flex-col justify-between bg-brand-dark/90 backdrop-blur-xl border border-gray-800 rounded-3xl p-6 md:p-8 hover:border-brand-blue transition-all duration-300 shadow-2xl relative group">
+                        <i class="fa-solid fa-quote-left absolute top-6 left-6 text-4xl text-brand-blue/10 group-hover:text-brand-blue/20 transition-colors"></i>
+                        <div>
+                            <div class="flex gap-1 text-brand-yellow mb-4 mt-2 relative z-10 text-xs md:text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="italic text-gray-300 text-sm md:text-base leading-relaxed relative z-10">"As mães adoraram os copos eco no aniversário do meu filho. Super prático, nada quebra, as crianças brincaram à vontade e a arte ficou fofa demais!"</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-4 relative z-10">
+                            <h4 class="font-black uppercase text-white tracking-wide text-base md:text-lg">Renata B.</h4>
+                            <p class="text-[10px] md:text-xs text-brand-blue font-bold uppercase mt-1">Aniversário Infantil</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Quadradinho 4 -->
+                    <div class="w-[280px] md:w-[320px] aspect-square flex-shrink-0 flex flex-col justify-between bg-brand-dark/90 backdrop-blur-xl border border-gray-800 rounded-3xl p-6 md:p-8 hover:border-brand-green transition-all duration-300 shadow-2xl relative group">
+                        <i class="fa-solid fa-quote-left absolute top-6 left-6 text-4xl text-brand-green/10 group-hover:text-brand-green/20 transition-colors"></i>
+                        <div>
+                            <div class="flex gap-1 text-brand-yellow mb-4 mt-2 relative z-10 text-xs md:text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="italic text-gray-300 text-sm md:text-base leading-relaxed relative z-10">"Atendimento impecável via WhatsApp. Fizemos long drinks neon para nossa formatura e o efeito na festa sob a luz negra foi absurdo."</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-4 relative z-10">
+                            <h4 class="font-black uppercase text-white tracking-wide text-base md:text-lg">Comissão ADM</h4>
+                            <p class="text-[10px] md:text-xs text-brand-green font-bold uppercase mt-1">Formatura</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Set 2 (Duplicado exato para fluidez do scroll infinito) -->
+                <div class="flex gap-4 md:gap-6 pr-4 md:pr-6">
+                    <div class="w-[280px] md:w-[320px] aspect-square flex-shrink-0 flex flex-col justify-between bg-brand-dark/90 backdrop-blur-xl border border-gray-800 rounded-3xl p-6 md:p-8 hover:border-brand-yellow transition-all duration-300 shadow-2xl relative group">
+                        <i class="fa-solid fa-quote-left absolute top-6 left-6 text-4xl text-brand-yellow/10 group-hover:text-brand-yellow/20 transition-colors"></i>
+                        <div>
+                            <div class="flex gap-1 text-brand-yellow mb-4 mt-2 relative z-10 text-xs md:text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="italic text-gray-300 text-sm md:text-base leading-relaxed relative z-10">"Meu aniversário de 30 anos foi inesquecível! Os copões foscos foram o maior sucesso, todo mundo queria levar pra casa. A estampa ficou perfeita!"</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-4 relative z-10">
+                            <h4 class="font-black uppercase text-white tracking-wide text-base md:text-lg">Juliana F.</h4>
+                            <p class="text-[10px] md:text-xs text-brand-yellow font-bold uppercase mt-1">Festa de 30 Anos</p>
+                        </div>
+                    </div>
+                    <div class="w-[280px] md:w-[320px] aspect-square flex-shrink-0 flex flex-col justify-between bg-brand-dark/90 backdrop-blur-xl border border-gray-800 rounded-3xl p-6 md:p-8 hover:border-brand-pink transition-all duration-300 shadow-2xl relative group">
+                        <i class="fa-solid fa-quote-left absolute top-6 left-6 text-4xl text-brand-pink/10 group-hover:text-brand-pink/20 transition-colors"></i>
+                        <div>
+                            <div class="flex gap-1 text-brand-yellow mb-4 mt-2 relative z-10 text-xs md:text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="italic text-gray-300 text-sm md:text-base leading-relaxed relative z-10">"Estava com muito medo da encomenda não chegar pro meu casamento. A equipe foi maravilhosa, entregaram as taças lindíssimas e antes do prazo."</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-4 relative z-10">
+                            <h4 class="font-black uppercase text-white tracking-wide text-base md:text-lg">Marcos & Carol</h4>
+                            <p class="text-[10px] md:text-xs text-brand-pink font-bold uppercase mt-1">Casamento</p>
+                        </div>
+                    </div>
+                    <div class="w-[280px] md:w-[320px] aspect-square flex-shrink-0 flex flex-col justify-between bg-brand-dark/90 backdrop-blur-xl border border-gray-800 rounded-3xl p-6 md:p-8 hover:border-brand-blue transition-all duration-300 shadow-2xl relative group">
+                        <i class="fa-solid fa-quote-left absolute top-6 left-6 text-4xl text-brand-blue/10 group-hover:text-brand-blue/20 transition-colors"></i>
+                        <div>
+                            <div class="flex gap-1 text-brand-yellow mb-4 mt-2 relative z-10 text-xs md:text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="italic text-gray-300 text-sm md:text-base leading-relaxed relative z-10">"As mães adoraram os copos eco no aniversário do meu filho. Super prático, nada quebra, as crianças brincaram à vontade e a arte ficou fofa demais!"</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-4 relative z-10">
+                            <h4 class="font-black uppercase text-white tracking-wide text-base md:text-lg">Renata B.</h4>
+                            <p class="text-[10px] md:text-xs text-brand-blue font-bold uppercase mt-1">Aniversário Infantil</p>
+                        </div>
+                    </div>
+                    <div class="w-[280px] md:w-[320px] aspect-square flex-shrink-0 flex flex-col justify-between bg-brand-dark/90 backdrop-blur-xl border border-gray-800 rounded-3xl p-6 md:p-8 hover:border-brand-green transition-all duration-300 shadow-2xl relative group">
+                        <i class="fa-solid fa-quote-left absolute top-6 left-6 text-4xl text-brand-green/10 group-hover:text-brand-green/20 transition-colors"></i>
+                        <div>
+                            <div class="flex gap-1 text-brand-yellow mb-4 mt-2 relative z-10 text-xs md:text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="italic text-gray-300 text-sm md:text-base leading-relaxed relative z-10">"Atendimento impecável via WhatsApp. Fizemos long drinks neon para nossa formatura e o efeito na festa sob a luz negra foi absurdo."</p>
+                        </div>
+                        <div class="border-t border-gray-800 pt-4 relative z-10">
+                            <h4 class="font-black uppercase text-white tracking-wide text-base md:text-lg">Comissão ADM</h4>
+                            <p class="text-[10px] md:text-xs text-brand-green font-bold uppercase mt-1">Formatura</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roller Intermediário 3 (Mais Fino) -->
+    <div class="w-full bg-brand-pink text-white font-black text-[10px] md:text-xs py-1.5 md:py-2 overflow-hidden border-y border-brand-pink shadow-[0_0_30px_rgba(236,72,153,0.3)]">
+        <div class="marquee-text-container">
+            <div class="flex items-center justify-around min-w-full gap-3 md:gap-4 px-2 md:px-4 uppercase tracking-[0.2em] whitespace-nowrap">
+                <span>⚡ SUA ENCOMENDA PROTEGIDA</span><span>///</span>
+                <span>FROTA PRÓPRIA NO RJ</span><span>///</span>
+                <span>EMBALAGEM QUE NÃO AMASSA</span><span>///</span>
+            </div>
+            <div class="flex items-center justify-around min-w-full gap-3 md:gap-4 px-2 md:px-4 uppercase tracking-[0.2em] whitespace-nowrap">
+                <span>⚡ SUA ENCOMENDA PROTEGIDA</span><span>///</span>
+                <span>FROTA PRÓPRIA NO RJ</span><span>///</span>
+                <span>EMBALAGEM QUE NÃO AMASSA</span><span>///</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Logística -->
+    <section id="logistica" class="py-20 md:py-24 bg-brand-dark relative">
+        <div class="container mx-auto px-4 max-w-7xl relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-10 md:gap-16">
+                
+                <div class="w-full lg:w-5/12 reveal">
+                    <h2 class="font-heading text-3xl md:text-5xl font-black mb-4 md:mb-6 uppercase leading-tight">
+                        ENTREGA <span class="text-transparent bg-clip-text bg-gradient-brand animate-gradient-text">EXPRESSA</span> <br> E SEGURA.
+                    </h2>
+                    <p class="text-base md:text-xl text-gray-300 mb-6 md:mb-8 leading-relaxed border-l-4 border-brand-yellow pl-3 md:pl-4">
+                        Temos uma logística prioritária na Barra da Tijuca, Recreio e Zona Sul do Rio de Janeiro. Receba seus copos intactos, na porta da sua casa ou no local do evento.
+                    </p>
+                    
+                    <ul class="space-y-3 md:space-y-4 mb-8 md:mb-10 text-gray-400 text-sm md:text-base">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-brand-yellow"></i> Frota diária na região.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-brand-yellow"></i> Embalagem anti-quebra (tudo chega perfeito).
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-brand-yellow"></i> Opção de retirar rapidinho com a gente.
+                        </li>
+                    </ul>
+                    
+                    <p class="text-brand-pink font-bold mb-6 md:mb-8 flex items-center gap-2 text-sm md:text-lg">
+                        <i class="fa-solid fa-map-location-dot"></i> Baixada, Reg. dos Lagos e Serrana? Entregamos também!
+                    </p>
+                    
+                    <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine inline-flex items-center justify-center px-6 md:px-8 py-4 md:py-5 font-black uppercase tracking-wider text-brand-black bg-brand-yellow rounded-full hover:scale-105 transition-all shadow-[0_0_30px_rgba(250,204,21,0.5)] w-full md:w-auto text-sm md:text-base">
+                        <i class="fa-brands fa-whatsapp text-xl md:text-2xl mr-3"></i> VERIFICAR MEU FRETE
+                    </a>
+                </div>
+
+                <!-- Google Maps Embed -->
+                <div class="w-full lg:w-7/12 reveal h-[300px] md:h-[500px] lg:h-[600px] rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(250,204,21,0.1)] border border-gray-800 relative group">
+                    <div class="absolute inset-0 bg-brand-black/20 pointer-events-none z-10"></div>
+                    
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.636657158752!2d-43.3644498235451!3d-22.998495041075677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9bda2c2293fa1d%3A0x378f448e895c6c03!2sBarra%20da%20Tijuca%2C%20Rio%20de%20Janeiro%20-%20RJ!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                        class="w-full h-full map-dark-filter transition-transform duration-1000 group-hover:scale-105"
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    
+                    <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 z-20 backdrop-blur-md bg-black/80 px-4 md:px-6 py-2 md:py-3 rounded-2xl border border-brand-yellow/30 shadow-xl flex items-center gap-2 md:gap-3">
+                        <span class="relative flex h-3 w-3 md:h-4 md:w-4">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-yellow opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 md:h-4 md:w-4 bg-brand-yellow"></span>
+                        </span>
+                        <p class="font-black uppercase text-xs md:text-base text-white tracking-widest">Cobertura RJ</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: FAQ -->
+    <section id="faq" class="py-20 md:py-24 bg-brand-black texture-grid relative border-t border-gray-900">
+        <div class="glow-orb w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-brand-blue/10 top-0 left-[-10%]"></div>
+        <div class="container mx-auto px-4 max-w-4xl relative z-10">
+            <div class="text-center mb-12 md:mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-black mb-3 md:mb-4 uppercase">Dúvidas Frequentes</h2>
+                <div class="w-20 md:w-24 h-1.5 bg-brand-yellow mx-auto rounded-full"></div>
+            </div>
+
+            <div class="space-y-4 md:space-y-6 reveal">
+                
+                <div class="border border-gray-800 rounded-2xl md:rounded-3xl overflow-hidden bg-brand-dark shadow-2xl">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 md:p-8 text-left hover:bg-gray-900 transition-colors focus:outline-none">
+                        <span class="font-black uppercase tracking-wide text-sm md:text-lg text-white pr-4">QUAL A QUANTIDADE MÍNIMA PARA A MINHA FESTA?</span>
+                        <i class="fa-solid fa-plus text-brand-yellow text-xl md:text-2xl transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="accordion-content bg-brand-black">
+                        <p class="p-5 md:p-8 pt-0 text-gray-400 text-sm md:text-lg leading-relaxed border-t border-gray-800 mt-3 md:mt-4">
+                            Temos kits flexíveis pensando justamente em aniversários e eventos familiares menores. Não se preocupe! Chame no WhatsApp, diga o que você vai celebrar e nós passaremos a quantidade inicial do modelo desejado.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="border border-gray-800 rounded-2xl md:rounded-3xl overflow-hidden bg-brand-dark shadow-2xl">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 md:p-8 text-left hover:bg-gray-900 transition-colors focus:outline-none">
+                        <span class="font-black uppercase tracking-wide text-sm md:text-lg text-white pr-4">VOCÊS FAZEM A ARTE DA MINHA FESTA?</span>
+                        <i class="fa-solid fa-plus text-brand-yellow text-xl md:text-2xl transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="accordion-content bg-brand-black">
+                        <p class="p-5 md:p-8 pt-0 text-gray-400 text-sm md:text-lg leading-relaxed border-t border-gray-800 mt-3 md:mt-4">
+                            Sim! Montamos a arte para casamentos, nomes para aniversários, temas, frases engraçadas... Nossa equipe de design adapta o que você imaginar para que a estampa fique perfeita e sem nenhuma distorção no copo.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="border border-gray-800 rounded-2xl md:rounded-3xl overflow-hidden bg-brand-dark shadow-2xl">
+                    <button class="accordion-header w-full flex justify-between items-center p-5 md:p-8 text-left hover:bg-gray-900 transition-colors focus:outline-none">
+                        <span class="font-black uppercase tracking-wide text-sm md:text-lg text-white pr-4">MEU EVENTO É SEMANA QUE VEM, DÁ TEMPO?</span>
+                        <i class="fa-solid fa-plus text-brand-yellow text-xl md:text-2xl transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="accordion-content bg-brand-black">
+                        <p class="p-5 md:p-8 pt-0 text-gray-400 text-sm md:text-lg leading-relaxed border-t border-gray-800 mt-3 md:mt-4">
+                            Nós somos a fábrica, então quem faz as regras somos nós. Se você está com urgência na região do RJ, manda uma mensagem perguntando pela "produção prioritária". Faremos o possível para encaixar você.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Mega Footer / Oferta Final (Super Persuasiva) -->
+    <footer id="footer" class="bg-brand-black pt-1 relative texture-dots border-t border-gray-900">
+        <div class="absolute top-0 left-0 right-0 h-1 md:h-1.5 bg-gradient-brand z-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black to-brand-dark/50 z-0"></div>
+        
+        <div class="container mx-auto px-4 pt-20 md:pt-24 pb-10 relative z-10">
+            
+            <!-- Oferta Final Copy -->
+            <div class="flex flex-col items-center text-center reveal mb-20 md:mb-24">
+                <p class="text-brand-pink font-bold tracking-[0.2em] uppercase mb-4 text-[10px] md:text-xs">O tempo está passando</p>
+                
+                <h2 class="font-heading text-3xl md:text-5xl lg:text-6xl font-black mb-4 md:mb-6 uppercase max-w-4xl tracking-tight leading-none text-white drop-shadow-2xl px-2">
+                    SUA FESTA ESTÁ CHEGANDO. <br> VAI ARRISCAR <span class="text-transparent bg-clip-text bg-gradient-brand animate-gradient-text">DEIXAR PARA DEPOIS?</span>
+                </h2>
+
+                <p class="text-gray-400 text-sm md:text-lg mb-8 md:mb-10 max-w-2xl font-light px-4">
+                    A nossa agenda de produção para as próximas semanas já está quase lotada. Garanta os copos premium que vão impressionar seus convidados antes que as vagas fechem.
+                </p>
+                
+                <div class="flex flex-col md:flex-row gap-4 md:gap-6 w-full max-w-2xl px-2">
+                    <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine flex-1 inline-flex items-center justify-center px-6 md:px-8 py-4 md:py-5 font-black text-brand-black uppercase tracking-widest bg-brand-yellow rounded-full transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(250,204,21,0.8)] focus:outline-none text-sm md:text-base">
+                        <i class="fa-brands fa-whatsapp text-xl md:text-2xl mr-2 md:mr-3"></i> QUERO ORÇAR
+                    </a>
+                    
+                    <a href="https://www.instagram.com/fabrika.personalizados/" target="_blank" class="flex-1 inline-flex items-center justify-center px-6 md:px-8 py-4 md:py-5 font-black text-white uppercase tracking-widest bg-transparent border-2 border-brand-pink rounded-full transition-all hover:bg-brand-pink hover:scale-105 shadow-[0_0_20px_-5px_rgba(236,72,153,0.4)] focus:outline-none text-sm md:text-base">
+                        <i class="fa-brands fa-instagram text-xl md:text-2xl mr-2 md:mr-3"></i> VER PORTFÓLIO
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent mb-12 md:mb-16"></div>
+
+            <!-- Footer Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 w-full text-center md:text-left mb-12 md:mb-16 reveal">
+                
+                <div class="col-span-1 md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left">
+                    <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774545614/Untitled_design_70_k121yf.png" alt="Fábrika Logo" class="w-48 md:w-64 mb-6 md:mb-8 drop-shadow-[0_0_15px_rgba(250,204,21,0.2)]">
+                    <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 md:mb-8 max-w-sm font-light">
+                        A escolha certa para quem quer transformar uma simples comemoração num evento inesquecível. Qualidade de fábrica entregue com carinho na porta da sua casa.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/fabrika.personalizados/" target="_blank" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-pink hover:border-brand-pink transition-all shadow-lg text-xl md:text-2xl hover:scale-110">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/5521980473111" target="_blank" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-green hover:border-brand-green transition-all shadow-lg text-xl md:text-2xl hover:scale-110">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-span-1 md:col-span-3 flex flex-col items-center md:items-start text-center md:text-left">
+                    <h4 class="font-black text-brand-yellow uppercase tracking-widest mb-6 md:mb-8 text-sm md:text-lg">Navegação</h4>
+                    <ul class="space-y-3 md:space-y-4 text-gray-400 text-sm md:text-base font-medium">
+                        <li><a href="#hero" class="hover:text-white hover:pl-2 transition-all">Início</a></li>
+                        <li><a href="#solucoes" class="hover:text-white hover:pl-2 transition-all">Dores do Mercado</a></li>
+                        <li><a href="#sobre" class="hover:text-white hover:pl-2 transition-all">Quem Somos</a></li>
+                        <li><a href="#vitrine" class="hover:text-white hover:pl-2 transition-all">Nossos Copos</a></li>
+                        <li><a href="#testemunhos" class="hover:text-white hover:pl-2 transition-all">Avaliações</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-1 md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left">
+                    <h4 class="font-black text-brand-yellow uppercase tracking-widest mb-6 md:mb-8 text-sm md:text-lg">Atendimento</h4>
+                    <ul class="space-y-4 md:space-y-6 text-gray-400 text-sm md:text-base font-medium mb-8">
+                        <li class="flex items-center gap-3 md:gap-4 justify-center md:justify-start">
+                            <i class="fa-brands fa-whatsapp text-brand-green text-xl md:text-2xl"></i> +55 (21) 98047-3111
+                        </li>
+                        <li class="flex items-center gap-3 md:gap-4 justify-center md:justify-start">
+                            <i class="fa-solid fa-envelope text-gray-500 text-lg md:text-xl"></i> contato@afabrika.com.br
+                        </li>
+                        <li class="flex items-center gap-3 md:gap-4 justify-center md:justify-start">
+                            <i class="fa-solid fa-location-dot text-brand-pink text-lg md:text-xl"></i> Rio de Janeiro, RJ
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="w-full h-px bg-gray-800 mb-6 md:mb-8"></div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center w-full gap-4 md:gap-6 text-[10px] md:text-xs text-gray-500 font-bold uppercase tracking-[0.15em] text-center md:text-left">
+                <p>&copy; 2024 FÁBRIKA. TODOS OS DIREITOS RESERVADOS. CNPJ: 59.895.139/0001-93</p>
+                <p class="flex items-center justify-center gap-2">
+                    DESENVOLVIDO POR <a href="https://www.instagram.com/montanatechlab" target="_blank" class="text-white hover:text-brand-pink transition-colors">MONTANA TECH LAB</a>
+                </p>
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- Floating Social Buttons -->
+    <div class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-[90] flex flex-col gap-3 md:gap-4">
+        <a href="https://www.instagram.com/fabrika.personalizados/" target="_blank" class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] rounded-full flex items-center justify-center text-white text-2xl md:text-3xl shadow-[0_0_20px_rgba(220,39,67,0.4)] hover:scale-110 transition-transform">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/5521980473111" target="_blank" class="cta-shine w-12 h-12 md:w-16 md:h-16 bg-[#25D366] rounded-full flex items-center justify-center text-white text-2xl md:text-3xl shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform relative group">
+            <span class="absolute right-full mr-4 bg-brand-black/90 backdrop-blur border border-gray-800 text-white text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none shadow-xl font-black uppercase hidden md:block">Orçamento Rápido</span>
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Preloader Logic
+            const preloader = document.getElementById('preloader');
+            const body = document.getElementById('body');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 2;
+                progressBar.style.width = `${progress}%`;
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        preloader.style.opacity = '0';
+                        setTimeout(() => {
+                            preloader.style.visibility = 'hidden';
+                            body.classList.remove('overflow-hidden');
+                            reveal();
+                        }, 500);
+                    }, 200);
+                }
+            }, 15);
+
+            // 2. ScrollReveal Logic
+            function reveal() {
+                var reveals = document.querySelectorAll(".reveal");
+                for (var i = 0; i < reveals.length; i++) {
+                    var windowHeight = window.innerHeight;
+                    var elementTop = reveals[i].getBoundingClientRect().top;
+                    var elementVisible = 50;
+
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+            window.addEventListener("scroll", reveal);
+
+            // 3. Navbar Logic
+            const navbar = document.getElementById('navbar');
+            const topRoller = document.getElementById('top-roller');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) {
+                    navbar.classList.add('top-0', 'bg-brand-black/85', 'backdrop-blur-xl', 'border-white/10');
+                    navbar.classList.remove('top-8', 'bg-transparent', 'border-transparent');
+                } else {
+                    navbar.classList.remove('top-0', 'bg-brand-black/85', 'backdrop-blur-xl', 'border-white/10');
+                    navbar.classList.add('top-8', 'bg-transparent', 'border-transparent');
+                }
+            });
+
+            // 4. Mobile Menu Logic
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isOpen = !mobileMenu.classList.contains('-translate-x-full');
+                if (isOpen) {
+                    mobileMenu.classList.add('-translate-x-full');
+                    body.classList.remove('overflow-hidden');
+                } else {
+                    mobileMenu.classList.remove('-translate-x-full');
+                    body.classList.add('overflow-hidden');
+                }
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+            closeBtn.addEventListener('click', toggleMenu);
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    toggleMenu();
+                });
+            });
+
+            // 5. Accordion (FAQ) Logic
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('i');
+                    const isOpen = content.classList.contains('open');
+
+                    document.querySelectorAll('.accordion-content').forEach(c => {
+                        c.classList.remove('open');
+                        c.previousElementSibling.querySelector('i').style.transform = 'rotate(0deg)';
+                    });
+
+                    if (!isOpen) {
+                        content.classList.add('open');
+                        icon.style.transform = 'rotate(45deg)';
+                    }
+                });
+            });
+
+            // 6. Number Counter Logic
+            const counters = document.querySelectorAll('.counter');
+            const speed = 100; // Animação mais suave
+
+            const animateCounters = (counter) => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(() => animateCounters(counter), 20);
+                } else {
+                    // Adiciona separador de milhar para 15000 virar 15.000
+                    counter.innerText = target.toLocaleString('pt-BR');
+                }
+            };
+
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        animateCounters(counter);
+                        observer.unobserve(counter); // Roda apenas uma vez
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+
+        });
+    </script>
+</body>
+</html>

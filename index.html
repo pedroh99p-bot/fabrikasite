@@ -52,22 +52,16 @@
 
     <!-- Custom CSS para Animações e Efeitos Específicos -->
     <style>
-        /* Regras rígidas para Mobile e remoção de comportamentos indesejados do iOS */
-        html, body {
+        /* Regra base simplificada - Removido o bloqueio que travava o scroll do iOS */
+        body {
             background-color: #050505;
             color: #ffffff;
-            width: 100vw;
-            max-width: 100%;
-            overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
-            touch-action: pan-y;
-            overscroll-behavior-y: none;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Envelopamento global anti-vazamento */
+        /* Envelopamento global anti-vazamento horizontal (O segredo do mobile-first) */
         .viewport-wrapper {
             width: 100%;
-            max-width: 100vw;
             overflow-x: hidden;
             position: relative;
         }
@@ -78,7 +72,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 200%; /* Ajustado para não quebrar 100vw no mobile */
+            width: 200%; /* Ajustado para não quebrar no mobile */
             max-width: 1200px;
             opacity: 0.02;
             pointer-events: none;
@@ -265,7 +259,7 @@
         }
     </style>
 </head>
-<body class="antialiased font-sans selection:bg-brand-yellow selection:text-black" id="body">
+<body class="font-sans selection:bg-brand-yellow selection:text-black overflow-hidden" id="body">
 
 <div class="viewport-wrapper"> <!-- Envelopamento de segurança Mobile -->
 
@@ -317,7 +311,7 @@
 
     <!-- Menu Lateral Mobile (Offcanvas) -->
     <div id="mobile-menu" class="fixed inset-0 z-[65] bg-brand-black/95 backdrop-blur-xl transform -translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center">
-        <button id="close-menu-btn" class="absolute top-8 right-8 text-3xl text-gray-400 hover:text-brand-pink transition-colors">
+        <button id="close-menu-btn" class="absolute top-8 right-8 text-3xl text-gray-400 hover:text-brand-pink transition-colors focus:outline-none">
             <i class="fa-solid fa-xmark"></i>
         </button>
         <ul class="flex flex-col gap-8 text-center text-xl md:text-2xl font-black uppercase tracking-widest text-white">
@@ -1061,6 +1055,8 @@
                         preloader.style.opacity = '0';
                         setTimeout(() => {
                             preloader.style.visibility = 'hidden';
+                            // Libertar a trava de scroll inicial do mobile após carregamento
+                            body.classList.remove('overflow-hidden');
                             reveal();
                         }, 500);
                     }, 200);
@@ -1106,8 +1102,10 @@
                 const isOpen = !mobileMenu.classList.contains('-translate-x-full');
                 if (isOpen) {
                     mobileMenu.classList.add('-translate-x-full');
+                    body.classList.remove('overflow-hidden');
                 } else {
                     mobileMenu.classList.remove('-translate-x-full');
+                    body.classList.add('overflow-hidden');
                 }
             }
 

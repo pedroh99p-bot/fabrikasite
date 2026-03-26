@@ -2,7 +2,8 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta tag definitiva para bloquear zoom e forçar encaixe perfeito mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
     <title>FÁBRIKA | O Toque Premium para sua Festa</title>
     
     <!-- Google Fonts: Montserrat (Headings) e Inter (Body) -->
@@ -51,10 +52,24 @@
 
     <!-- Custom CSS para Animações e Efeitos Específicos -->
     <style>
-        body {
+        /* Regras rígidas para Mobile e remoção de comportamentos indesejados do iOS */
+        html, body {
             background-color: #050505;
             color: #ffffff;
+            width: 100vw;
+            max-width: 100%;
             overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            touch-action: pan-y;
+            overscroll-behavior-y: none;
+        }
+
+        /* Envelopamento global anti-vazamento */
+        .viewport-wrapper {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            position: relative;
         }
 
         /* Fixed Background Logo Watermark */
@@ -63,7 +78,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 100vw;
+            width: 200%; /* Ajustado para não quebrar 100vw no mobile */
             max-width: 1200px;
             opacity: 0.02;
             pointer-events: none;
@@ -124,6 +139,12 @@
             background-attachment: fixed;
             background-position: center;
             background-size: cover;
+        }
+        /* Mobile fallback for background-attachment: fixed */
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
         }
 
         /* Marquee / Infinite Slider */
@@ -244,13 +265,15 @@
         }
     </style>
 </head>
-<body class="antialiased font-sans selection:bg-brand-yellow selection:text-black overflow-x-hidden relative" id="body">
+<body class="antialiased font-sans selection:bg-brand-yellow selection:text-black" id="body">
+
+<div class="viewport-wrapper"> <!-- Envelopamento de segurança Mobile -->
 
     <!-- Fundo de Rolagem (Marca d'água da Logo) -->
     <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774545614/Untitled_design_70_k121yf.png" alt="Watermark" class="bg-watermark">
 
     <!-- Top Roller Autoridade (Absolute: some ao rolar) -->
-    <div id="top-roller" class="absolute top-0 left-0 w-full bg-brand-yellow text-black font-bold text-xs py-1.5 z-[50] overflow-hidden">
+    <div id="top-roller" class="absolute top-0 left-0 w-full bg-brand-yellow text-black font-bold text-[10px] md:text-xs py-1.5 z-[50] overflow-hidden">
         <div class="marquee-text-container">
             <div class="flex items-center justify-around min-w-full gap-3 md:gap-4 px-2 md:px-4 uppercase tracking-widest whitespace-nowrap">
                 <span>🥳 O Toque Premium para sua Festa</span><span>•</span>
@@ -322,7 +345,7 @@
     </section>
 
     <!-- Section 1: Hero (Foco no Consumidor Final) -->
-    <section id="hero" class="relative min-h-[100svh] flex items-center justify-center pt-24 pb-12 md:pb-16 hero-bg texture-dots">
+    <section id="hero" class="relative min-h-[100svh] flex items-center justify-center pt-24 pb-12 md:pb-16 hero-bg texture-dots overflow-hidden">
         <div class="glow-orb w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-brand-pink/20 top-0 left-[-50px] md:left-[-100px]"></div>
         <div class="glow-orb w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-brand-blue/20 bottom-0 right-[-50px] md:right-[-100px]"></div>
 
@@ -400,7 +423,7 @@
     </section>
 
     <!-- Section: Dores e Soluções (Flip Cards) -->
-    <section id="solucoes" class="py-20 md:py-24 bg-brand-black relative texture-dots">
+    <section id="solucoes" class="py-20 md:py-24 bg-brand-black relative texture-dots overflow-hidden">
         <div class="glow-orb w-[300px] md:w-[400px] h-[300px] md:h-[400px] bg-brand-purple/20 top-[10%] left-[20%]"></div>
         <div class="container mx-auto px-4 relative z-10">
             
@@ -563,7 +586,7 @@
     <div class="divider-line"></div>
 
     <!-- Section 3: VitrineProdutos -->
-    <section id="vitrine" class="py-20 md:py-24 bg-brand-black relative">
+    <section id="vitrine" class="py-20 md:py-24 bg-brand-black relative overflow-hidden">
         <div class="glow-orb w-[400px] md:w-[700px] h-[400px] md:h-[700px] bg-brand-green/10 top-[-20%] right-[-10%]"></div>
         <div class="container mx-auto px-4 mt-8 md:mt-0 relative z-10">
             <div class="text-center mb-12 md:mb-16 reveal">
@@ -805,7 +828,7 @@
     </div>
 
     <!-- Section 5: Logística -->
-    <section id="logistica" class="py-20 md:py-24 bg-brand-dark relative">
+    <section id="logistica" class="py-20 md:py-24 bg-brand-dark relative overflow-hidden">
         <div class="container mx-auto px-4 max-w-7xl relative z-10">
             <div class="flex flex-col lg:flex-row items-center gap-10 md:gap-16">
                 
@@ -865,7 +888,7 @@
     </section>
 
     <!-- Section 6: FAQ -->
-    <section id="faq" class="py-20 md:py-24 bg-brand-black texture-grid relative border-t border-gray-900">
+    <section id="faq" class="py-20 md:py-24 bg-brand-black texture-grid relative border-t border-gray-900 overflow-hidden">
         <div class="glow-orb w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-brand-blue/10 top-0 left-[-10%]"></div>
         <div class="container mx-auto px-4 max-w-4xl relative z-10">
             <div class="text-center mb-12 md:mb-16 reveal">
@@ -916,7 +939,7 @@
     </section>
 
     <!-- Section 7: Mega Footer / Oferta Final (Super Persuasiva) -->
-    <footer id="footer" class="bg-brand-black pt-1 relative texture-dots border-t border-gray-900">
+    <footer id="footer" class="bg-brand-black pt-1 relative texture-dots border-t border-gray-900 overflow-hidden">
         <div class="absolute top-0 left-0 right-0 h-1 md:h-1.5 bg-gradient-brand z-10"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black to-brand-dark/50 z-0"></div>
         
@@ -1016,6 +1039,8 @@
         </a>
     </div>
 
+</div> <!-- Fim do Envelopamento de segurança Mobile -->
+
     <!-- Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -1036,7 +1061,6 @@
                         preloader.style.opacity = '0';
                         setTimeout(() => {
                             preloader.style.visibility = 'hidden';
-                            body.classList.remove('overflow-hidden');
                             reveal();
                         }, 500);
                     }, 200);
@@ -1082,10 +1106,8 @@
                 const isOpen = !mobileMenu.classList.contains('-translate-x-full');
                 if (isOpen) {
                     mobileMenu.classList.add('-translate-x-full');
-                    body.classList.remove('overflow-hidden');
                 } else {
                     mobileMenu.classList.remove('-translate-x-full');
-                    body.classList.add('overflow-hidden');
                 }
             }
 
@@ -1120,18 +1142,17 @@
 
             // 6. Number Counter Logic
             const counters = document.querySelectorAll('.counter');
-            const speed = 100; // Animação mais suave
+            const speed = 100;
 
             const animateCounters = (counter) => {
                 const target = +counter.getAttribute('data-target');
-                const count = +counter.innerText;
+                const count = +counter.innerText.replace(/\./g, ''); // Fix para formatacao de milhar
                 const increment = target / speed;
 
                 if (count < target) {
                     counter.innerText = Math.ceil(count + increment);
                     setTimeout(() => animateCounters(counter), 20);
                 } else {
-                    // Adiciona separador de milhar para 15000 virar 15.000
                     counter.innerText = target.toLocaleString('pt-BR');
                 }
             };
@@ -1141,7 +1162,7 @@
                     if (entry.isIntersecting) {
                         const counter = entry.target;
                         animateCounters(counter);
-                        observer.unobserve(counter); // Roda apenas uma vez
+                        observer.unobserve(counter);
                     }
                 });
             }, { threshold: 0.5 });
